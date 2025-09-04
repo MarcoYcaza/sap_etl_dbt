@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: enrich_amounts
+    description: "Adds abs_amount to GL postings"
+    config:
+      materialized: table       # create a managed table in your target schema
+      language: python          # optional; inferred from .py but fine to set
+      on_schema_change: sync
+    columns:
+      - name: abs_amount
+        tests: [not_null]
