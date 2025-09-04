@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_gl_journal_lines
+    description: "Staging table for GL journal lines"
+    columns:
+      - name: line_id
+        description: "Unique identifier for the line"
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        description: "Foreign key to accounts"
+        tests:
+          - not_null
+
+  - name: stg_accounts
+    description: "Staging table for accounts"
+    columns:
+      - name: account_id
+        description: "Account identifier"
+        tests:
+          - not_null
+          - unique
+      - name: account_code
+        description: "Human-readable account code"
+        tests:
+          - not_null

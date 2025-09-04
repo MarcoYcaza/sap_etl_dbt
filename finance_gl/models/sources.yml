@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: SAP_TABLES
+    schema: RAW
+    tables:
+      - name: gl_journal_lines
+      - name: accounts
